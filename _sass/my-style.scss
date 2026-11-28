@@ -787,9 +787,12 @@ body.dark-mode .nav-btn-bar {
 
   img {
     width: 100%;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    filter: saturate(0.84) contrast(1.04);
+    aspect-ratio: 4 / 3;
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--portfolio-line);
+    background: var(--portfolio-muted-fill);
+    object-fit: contain;
+    filter: saturate(0.88) contrast(1.03);
   }
 
   > div {
@@ -830,15 +833,18 @@ body.dark-mode .nav-btn-bar {
 
   figure {
     margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
 
   img {
     display: block;
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    max-height: 29rem;
-    object-fit: cover;
-    object-position: center;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 30rem;
+    object-fit: contain;
     border-radius: var(--portfolio-radius);
     box-shadow: var(--portfolio-shadow);
     filter: saturate(0.86) contrast(1.03);
@@ -993,8 +999,7 @@ body.dark-mode .nav-btn-bar {
     }
 
     img {
-      aspect-ratio: 4 / 3;
-      max-height: 22rem;
+      max-height: 26rem;
     }
   }
 
