@@ -20,19 +20,21 @@ permalink: /
       <p class="hero-summary">
         I lead the Autonomous Intelligence Group (Machine Intelligence Department)
         at <a href="http://www.aimorobotics.com/" target="_blank" rel="noopener" class="academic-link no-mark-external">AIMORobotics</a>
-        in Shenzhen. Before this, I led dexterous manipulation and multimodal
-        data algorithm teams at PaXini Tech and worked on real-robot
-        reinforcement learning at Peitian Robotics.
+        in Shenzhen, building the intelligence stack for a high-DoF tactile
+        dexterous hand—including early experiments applying active inference to
+        its low-level System 0 sensorimotor layer. Previously, I led dexterous
+        manipulation and multimodal data teams at PaXini Tech and worked on
+        real-robot reinforcement learning at Peitian Robotics.
       </p>
       <p class="hero-summary">
-        I received my B.Sc. in Photoelectronic Science and Technology (basically
-        laser stuff :) ) from Southwest University of Science and Technology in
-        China, and my M.Sc. in Sensor and Cognitive Psychology from Chemnitz
-        University of Technology in Germany, co-supervised by
+        Trained in Photoelectronic Science and Technology (B.Sc., SWUST;
+        basically laser stuff :)) and Sensor and Cognitive Psychology (M.Sc.,
+        TU Chemnitz, Germany, co-supervised by
         <a href="https://www.tu-chemnitz.de/physik/PHKP/wolfgang.html.en" target="_blank" rel="noopener" class="academic-link no-mark-external">Prof. Dr. Wolfgang Einhäuser-Treyer</a>
-        (Physics of Cognition) and
-        <a href="https://www.uni-koblenz.de/de/informatik/icv/neubert/" target="_blank" rel="noopener" class="academic-link no-mark-external">Prof. Dr. Peer Neubert</a>
-        (Autonomous Systems, University of Koblenz).
+        and
+        <a href="https://www.uni-koblenz.de/de/informatik/icv/neubert/" target="_blank" rel="noopener" class="academic-link no-mark-external">Prof. Dr. Peer Neubert</a>),
+        I work at the intersection of Bayesian/FEP cognitive science,
+        brain-inspired representations (VSA), and real-robot systems.
       </p>
       <div class="hero-actions" aria-label="Primary links">
         <a class="button button-primary" href="#work">Selected work</a>
@@ -41,69 +43,88 @@ permalink: /
       </div>
     </div>
 
-    <div class="hero-system" aria-label="Perception-to-action research loop">
-      <div class="system-orbit">
-        <span class="orbit-node node-perceive">Perceive</span>
-        <span class="orbit-node node-model">Model</span>
-        <span class="orbit-node node-act">Act</span>
-        <span class="orbit-node node-recover">Recover</span>
-        <div class="system-core">
-          <span>Context</span>
-          <strong>→</strong>
-          <span>Action</span>
-        </div>
-      </div>
-      <p>Intelligence lives in the loop, not in a single model.</p>
+    <div class="hero-system" aria-label="Active inference perception-action loop across a Markov blanket">
+      <svg class="aif-diagram" viewBox="0 0 380 314" role="img" aria-labelledby="aif-diagram-title">
+        <title id="aif-diagram-title">Active inference loop: physical world to sensory states, internal beliefs, and action</title>
+        <defs>
+          <marker id="aif-arrow-cool" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 1 1.4 L 6.8 4 L 1 6.6" fill="none" stroke="var(--portfolio-accent)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+          </marker>
+          <marker id="aif-arrow-warm" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 1 1.4 L 6.8 4 L 1 6.6" fill="none" stroke="var(--portfolio-warm)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+          </marker>
+        </defs>
+
+        <!-- Markov blanket boundary -->
+        <rect class="aif-blanket" x="10" y="112" width="360" height="90" rx="45" />
+        <text class="aif-blanket-label" x="190" y="128" text-anchor="middle">MARKOV BLANKET</text>
+
+        <!-- Perception & inference flow (cool) -->
+        <path class="aif-arc aif-arc-cool" d="M 90 264 C 50 260, 52 216, 68 189" marker-end="url(#aif-arrow-cool)" />
+        <path class="aif-arc aif-arc-cool" d="M 68 134 C 52 96, 52 54, 85 48" marker-end="url(#aif-arrow-cool)" />
+
+        <!-- Action & exploration flow (warm) -->
+        <path class="aif-arc aif-arc-warm" d="M 290 48 C 328 54, 328 96, 312 129" marker-end="url(#aif-arrow-warm)" />
+        <path class="aif-arc aif-arc-warm" d="M 312 184 C 328 216, 330 260, 295 264" marker-end="url(#aif-arrow-warm)" />
+
+        <!-- Internal states q(s) -->
+        <g class="aif-node aif-node-primary">
+          <rect x="90" y="14" width="200" height="68" rx="14" />
+          <text class="aif-kicker aif-kicker-cool" x="190" y="35" text-anchor="middle">INTERNAL BELIEFS · q(s)</text>
+          <text class="aif-title" x="190" y="54" text-anchor="middle">Body &amp; World Self-Model</text>
+          <text class="aif-sub" x="190" y="70" text-anchor="middle">uncertainty · metacognition</text>
+        </g>
+
+        <!-- Sensory states o -->
+        <g class="aif-node">
+          <rect x="24" y="136" width="122" height="48" rx="12" />
+          <text class="aif-kicker aif-kicker-cool" x="85" y="155" text-anchor="middle">SENSORY · o</text>
+          <text class="aif-sub-strong" x="85" y="172" text-anchor="middle">Tactile · Proprio.</text>
+        </g>
+
+        <!-- Center free-energy / prediction-error anchor -->
+        <g class="aif-center">
+          <text class="aif-formula" x="190" y="160" text-anchor="middle">min F</text>
+          <text class="aif-sub" x="190" y="175" text-anchor="middle">prediction error</text>
+        </g>
+
+        <!-- Active states a -->
+        <g class="aif-node">
+          <rect x="234" y="136" width="122" height="48" rx="12" />
+          <text class="aif-kicker aif-kicker-warm" x="295" y="155" text-anchor="middle">ACTION · a</text>
+          <text class="aif-sub-strong" x="295" y="172" text-anchor="middle">System 0 / 1 / 2</text>
+        </g>
+
+        <!-- Physical world x -->
+        <g class="aif-node aif-node-primary">
+          <rect x="90" y="230" width="200" height="68" rx="14" />
+          <text class="aif-kicker aif-kicker-warm" x="190" y="251" text-anchor="middle">PHYSICAL WORLD · x</text>
+          <text class="aif-title" x="190" y="270" text-anchor="middle">Contact &amp; Dynamics</text>
+          <text class="aif-sub" x="190" y="286" text-anchor="middle">slip · force · environment</text>
+        </g>
+      </svg>
+      <p>Perception–action as active inference</p>
     </div>
   </section>
 
   <section class="north-star-line" aria-label="Research thesis">
     <span>Research thesis</span>
     <p>
-      How can a physical robot turn incomplete sensation into grounded action—and
-      keep updating its understanding of itself and the world through failure?
+      How can a physical robot maintain an online, uncertainty-aware model of
+      its body and environment—acting, exploring, and recovering reliably
+      through failure?
     </p>
-  </section>
-
-  <section id="impact" class="section-block">
-    <div class="section-heading">
-      <p class="eyebrow">Practice &amp; Scale</p>
-      <h2>Research tested against physical reality</h2>
-      <p>
-        Reliable robot behavior is a systems problem spanning sensors, models,
-        evaluation, and runtime recovery—not an isolated benchmark score.
-      </p>
-    </div>
-
-    <div class="impact-grid">
-      <article class="impact-card">
-        <strong>~10</strong>
-        <span>researchers and engineers led across dexterous manipulation and multimodal data</span>
-      </article>
-      <article class="impact-card">
-        <strong>30+</strong>
-        <span>developers supported by a shared simulation and real-robot learning framework</span>
-      </article>
-      <article class="impact-card">
-        <strong>1,000+</strong>
-        <span>object categories validated through real-robot replay and data-quality pipelines</span>
-      </article>
-      <article class="impact-card">
-        <strong>2nd</strong>
-        <span>place in the visual–tactile grasping track at the 2024 Shenzhen competition</span>
-      </article>
-    </div>
   </section>
 
   <section id="work" class="section-block">
     <div class="section-heading split-heading">
       <div>
         <p class="eyebrow">Selected work</p>
-        <h2>One agenda across four layers</h2>
+        <h2>Projects &amp; systems</h2>
       </div>
       <p>
-        Contact sensing at the physical boundary, policy learning at the skill
-        layer, shared tooling in the middle, and recoverable runtimes at the task layer.
+        Real-robot systems, shared engineering infrastructure, and independent
+        research tools from the past few years.
       </p>
     </div>
 
@@ -111,17 +132,18 @@ permalink: /
       <article class="work-card work-card-featured">
         <div class="work-index">01</div>
         <p class="work-meta">Applied research · Real-robot systems</p>
-        <h3>Tactile Dexterous Manipulation &amp; VTLA Systems</h3>
+        <h3>Tactile Dexterous Manipulation &amp; System 0/1/2</h3>
         <p>
-          Object-centric visual–tactile–language–action architectures for
-          contact-rich manipulation, pairing multimodal state estimation with
-          low-level tactile feedback and real-robot evaluation.
+          Hierarchical perception–control architectures for high-DoF tactile
+          dexterous hands—spanning object-centric VTLA policies, sim-to-real
+          tactile transfer, and active-inference prototyping for fast System 0
+          tactile–proprioceptive loops.
         </p>
         <div class="work-tags">
-          <span>Tactile perception</span>
+          <span>High-DoF dexterous hand</span>
+          <span>Active inference</span>
           <span>VTLA</span>
           <span>System 0/1/2</span>
-          <span>Real-robot learning</span>
         </div>
         <a class="card-link no-mark-external" href="https://arxiv.org/abs/2508.08706" target="_blank" rel="noopener">
           Read the OmniVTLA paper <span aria-hidden="true">↗</span>
@@ -134,7 +156,7 @@ permalink: /
         <h3>RARK: Robot Agent Runtime Kernel</h3>
         <p>
           An event-driven, preemptible runtime separating high-level reasoning
-          from deterministic execution so long-horizon robot tasks survive
+          from deterministic execution so long-horizon physical tasks survive
           interruption, failure, and recovery.
         </p>
         <div class="work-tags">
@@ -152,9 +174,9 @@ permalink: /
         <p class="work-meta">Research infrastructure · Shared platform</p>
         <h3>Janus: Embodied AI Learning Framework</h3>
         <p>
-          An NVIDIA Isaac Sim–based framework unifying tactile simulation,
-          multimodal data pipelines, policy training, and sim-to-real transfer
-          across dexterous-hand and humanoid platforms.
+          An NVIDIA Isaac Sim–based stack unifying tactile simulation,
+          multimodal data pipelines, policy training, and sim-to-real transfer,
+          supporting 30+ engineers across dexterous-hand and humanoid platforms.
         </p>
         <div class="work-tags">
           <span>Isaac Sim</span>
@@ -168,9 +190,8 @@ permalink: /
         <p class="work-meta">Research tooling · Independent project</p>
         <h3>Alembic / Paper Explorer</h3>
         <p>
-          A structured literature-analysis tool that parses a paper library into
-          comparable claims, methods, and open questions with strict schemas and
-          traceable citations.
+          A schema-driven literature-synthesis tool that distills papers into
+          comparable claims, methods, and open questions with traceable citations.
         </p>
         <div class="work-tags">
           <span>Literature synthesis</span>
@@ -184,37 +205,36 @@ permalink: /
   <section id="research" class="section-block research-agenda">
     <div class="section-heading">
       <p class="eyebrow">Research agenda</p>
-      <h2>From raw sensation to sustained agency</h2>
+      <h2>From robot self-modeling to embodied cognitive extension</h2>
       <p>
-        My work converges on a single question: how embodied agents model their
-        body and environment, act under uncertainty, and keep learning online.
+        Grounded in Bayesian perception, the Free Energy Principle, and physical hardware.
       </p>
     </div>
 
     <div class="agenda-grid">
       <article>
         <span class="agenda-number">I</span>
-        <h3>Ground state in contact</h3>
+        <h3>Body &amp; contact self-modeling</h3>
         <p>
-          Build multimodal and tactile representations that capture contact
-          state, affordance, slip, and sensory uncertainty—not raw readings alone.
+          Build multimodal tactile–proprioceptive representations of body state,
+          contact affordances, slip, and sensory uncertainty—not raw readings alone.
         </p>
       </article>
       <article>
         <span class="agenda-number">II</span>
-        <h3>Explore &amp; infer online</h3>
+        <h3>Active inference &amp; online exploration</h3>
         <p>
-          Unify active perception, active inference, and real-robot learning so
-          robots can actively explore their environment and update world models
-          under hardware constraints.
+          Unify active inference, active perception, and real-robot RL—from fast
+          System 0 sensorimotor loops to online world-model updates under physical constraints.
         </p>
       </article>
       <article>
         <span class="agenda-number">III</span>
-        <h3>Stay reliable through failure</h3>
+        <h3>Metacognitive reliability &amp; recovery</h3>
         <p>
-          Combine metacognitive confidence monitoring with recoverable runtimes
-          so long-horizon behavior stays interruptible, auditable, and safe.
+          Enable robots to track confidence and capability boundaries—knowing
+          when to continue, adapt, switch strategies, or ask for help—toward
+          reliable embodied cognitive extension.
         </p>
       </article>
     </div>
@@ -222,8 +242,9 @@ permalink: /
     <div class="research-footnote">
       <strong>Adjacent lenses</strong>
       <p>
-        Embodied cognition · Active inference · Object-centric representation ·
-        Neuro-symbolic systems · Vector symbolic architectures (VSA)
+        Active inference &amp; Free Energy Principle · Bayesian cognition ·
+        Robot self &amp; agency · Vector symbolic architectures (VSA) ·
+        Neuro-symbolic systems
       </p>
     </div>
   </section>
@@ -246,9 +267,10 @@ permalink: /
         <div>
           <h3>Autonomous Intelligence · AIMORobotics</h3>
           <p>
-            Leading the Autonomous Intelligence Group (Machine Intelligence
-            Department), building real-robot intelligence architecture while
-            exploring active perception, active inference, and online learning.
+            Leading the Autonomous Intelligence Group (Machine Intelligence Dept.)
+            for a high-DoF tactile dexterous hand and physical-AI platform—building
+            hierarchical System 0/1/2 infrastructure, exploring active inference for
+            System 0, and championing open engineering culture.
           </p>
         </div>
       </li>
@@ -257,9 +279,11 @@ permalink: /
         <div>
           <h3>Tactile Intelligence &amp; Dexterous Manipulation · PaXini Tech</h3>
           <p>
-            Led an ~10-person team across tactile perception, multimodal data
-            infrastructure, dexterous manipulation policies, and shared
-            embodied-AI tooling.
+            Led an ~10-person team across tactile representation learning, VTLA
+            policies, and multimodal replay/QA pipelines (1,000+ object
+            categories, OmniSharing DB), alongside client deployments in
+            automotive, FMCG, and food service; placed 2nd in the visual–tactile
+            grasping track at the 2024 Shenzhen Dexterous Hand Competition.
           </p>
         </div>
       </li>
@@ -268,100 +292,34 @@ permalink: /
         <div>
           <h3>Reinforcement Learning · Peitian Robotics</h3>
           <p>
-            Led the perception, reinforcement learning, and sim-to-real transfer
-            stack for a real-robot dynamic ping-pong juggling system.
+            Joined as an intern and converted to full-time AI Researcher; built the
+            sub-millisecond stereo vision, RL, and zero-shot sim-to-real transfer
+            stack for dynamic robotic-arm ping-pong juggling (WRC 2023).
           </p>
         </div>
       </li>
       <li>
-        <span class="journey-period">2019–2023</span>
+        <span class="journey-period">2017–2023</span>
         <div>
-          <h3>Sensor &amp; Cognitive Psychology · TU Chemnitz</h3>
+          <h3>DSH-2 &amp; M.Sc. Sensor and Cognitive Psychology · Germany</h3>
           <p>
-            Studied human perception, attention, and cognitive processes;
-            examined visual geo-localization through an ontological and
-            epistemological lens with knowledge graphs and case-based reasoning.
+            Completed intensive German language training (DSH-2, Studienkolleg
+            Glauchau; fluent in English, German, and Chinese) before my M.Sc. at
+            TU Chemnitz, analyzing human visual geo-localization through an
+            ontological and epistemological lens alongside VSA research.
           </p>
         </div>
       </li>
       <li>
         <span class="journey-period">2012–2016</span>
         <div>
-          <h3>Photoelectronic Science &amp; Technology · SWUST</h3>
+          <h3>B.Sc. Photoelectronic Science &amp; Technology · SWUST</h3>
           <p>
-            Trained in optics, electronics, physical measurement, and
-            experimental validation.
+            Trained in optics, electronics, physical measurement, and experimental systems.
           </p>
         </div>
       </li>
     </ol>
-  </section>
-
-  <section id="news" class="section-block field-notes">
-    <div class="section-heading split-heading">
-      <div>
-        <p class="eyebrow">Field notes</p>
-        <h2>Selected milestones</h2>
-      </div>
-      <p>
-        Key transitions from single-task real-robot policies to multimodal
-        systems, shared infrastructure, and physical-AI architecture.
-      </p>
-    </div>
-
-    <ul class="news-list">
-      <li>
-        <time datetime="2026-08">Aug 2026</time>
-        <p>
-          Joined <a href="http://www.aimorobotics.com/" target="_blank" rel="noopener" class="no-mark-external">AIMORobotics</a>
-          to lead the Autonomous Intelligence Group in the Machine Intelligence
-          Department, focusing on hierarchical dexterous-robot architecture,
-          active perception, and online learning.
-        </p>
-      </li>
-      <li>
-        <time datetime="2026">2025–2026</time>
-        <p>
-          Led industrial embodied-AI deliveries at PaXini Tech—including a
-          15-SKU dexterous-hand picking system for automotive manufacturing, an
-          FMCG proof of concept, and a food-service robot—while scaling
-          multimodal data collection, replay, and quality assurance behind
-          OmniSharing DB.
-        </p>
-      </li>
-      <li>
-        <time datetime="2025-09">Sep 2025</time>
-        <p>
-          Contributed technical recommendations to national and international
-          standards drafts, translating real-robot data pipeline experience into
-          dataset and evaluation specifications.
-        </p>
-      </li>
-      <li>
-        <time datetime="2025-08">Aug 2025</time>
-        <p>
-          Supported the
-          <a href="https://arxiv.org/abs/2508.08706" target="_blank" rel="noopener" class="no-mark-external">OmniVTLA</a>
-          research program as its vision–tactile–language–action architecture
-          and semantic-aligned tactile sensing were released on arXiv.
-        </p>
-      </li>
-      <li>
-        <time datetime="2024">2024</time>
-        <p>
-          Placed second in the visual–tactile grasping track at the Shenzhen
-          Intelligent Robot Dexterous Hand Competition.
-        </p>
-      </li>
-      <li>
-        <time datetime="2023-08">Aug 2023</time>
-        <p>
-          Led the AI stack for a real-robot reinforcement-learning demonstration
-          at WRC 2023, covering sub-millisecond stereo perception, policy
-          learning, and sim-to-real transfer for robotic-arm juggling.
-        </p>
-      </li>
-    </ul>
   </section>
 
   <section id="earlier-work" class="section-block earlier-work">
@@ -383,10 +341,9 @@ permalink: /
           <p class="work-meta">Master’s thesis · TU Chemnitz · 2023</p>
           <h3>Visual Geo-Localization with Knowledge Graphs from the Human Perspective</h3>
           <p>
-            Analyzed how humans solve visual place recognition through an
-            ontological and epistemological lens, connecting cognitive
-            strategies with knowledge graphs, case-based reasoning, and
-            high-dimensional representations.
+            Modeled human spatial reasoning through an ontological and
+            epistemological framework connecting knowledge graphs, case-based
+            reasoning, and high-dimensional representations.
           </p>
         </div>
       </article>
@@ -402,9 +359,8 @@ permalink: /
           <p class="work-meta">World Robot Conference · 2023</p>
           <h3>Reinforcement-Learning Sim2Real Robot Juggling</h3>
           <p>
-            Built the end-to-end AI stack for dynamic robotic-arm ping-pong
-            juggling: sub-millisecond stereo vision, domain-randomized RL, and
-            zero-shot sim-to-real transfer.
+            End-to-end sub-millisecond stereo vision, domain-randomized RL, and
+            zero-shot sim-to-real transfer for real-robot ping-pong juggling.
           </p>
         </div>
       </article>

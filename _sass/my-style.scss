@@ -36,9 +36,6 @@
   --portfolio-muted-fill: rgba(16, 42, 50, 0.06);
   --portfolio-index: rgba(16, 42, 50, 0.38);
   --portfolio-orbit-ring: rgba(47, 133, 134, 0.42);
-  --portfolio-orbit-inner: rgba(209, 120, 77, 0.28);
-  --portfolio-orbit-inset: rgba(255, 255, 255, 0.34);
-  --portfolio-orbit-outline: rgba(255, 255, 255, 0.75);
   --portfolio-orbit-dash: rgba(16, 42, 50, 0.2);
 }
 
@@ -83,9 +80,6 @@
   --portfolio-muted-fill: rgba(124, 196, 250, 0.13);
   --portfolio-index: rgba(184, 197, 218, 0.65);
   --portfolio-orbit-ring: rgba(110, 231, 216, 0.42);
-  --portfolio-orbit-inner: rgba(246, 173, 123, 0.34);
-  --portfolio-orbit-inset: rgba(31, 37, 53, 0.5);
-  --portfolio-orbit-outline: rgba(124, 196, 250, 0.28);
   --portfolio-orbit-dash: rgba(226, 234, 248, 0.24);
 }
 
@@ -116,12 +110,41 @@ body.dark-mode .nav-btn-bar {
   }
 }
 
-// Reclaim unused right-hand TOC whitespace on the landing page only.
+// Align the landing page with the desktop sidebar.
 @media screen and (min-width: 64em) {
   .content:has(.portfolio-shell) {
     max-width: 68rem;
     padding-top: 5.25rem;
+    margin-left: 24rem;
     margin-right: 2.5rem;
+  }
+}
+
+@media screen and (min-width: 86em) {
+  .content:has(.portfolio-shell) {
+    max-width: 72rem;
+    margin-left: 25rem;
+    margin-right: 3rem;
+  }
+}
+
+@media screen and (min-width: 104rem) {
+  body:has(.content .portfolio-shell) {
+    &::before,
+    #_drawer {
+      width: 21rem;
+    }
+
+    #_drawer {
+      --hy-drawer-peek-width: 21rem;
+    }
+  }
+
+  .content:has(.portfolio-shell),
+  body:has(.portfolio-shell) #_navbar > .content {
+    max-width: 76rem;
+    margin-left: calc(25rem + (100vw - 104rem) * 0.2);
+    margin-right: auto;
   }
 }
 
@@ -295,6 +318,7 @@ body.dark-mode .nav-btn-bar {
 }
 
 .hero-system {
+  --portfolio-accent: var(--portfolio-signal-dark);
   position: relative;
   display: grid;
   justify-items: center;
@@ -323,124 +347,102 @@ body.dark-mode .nav-btn-bar {
     color: var(--portfolio-ink-soft);
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-size: 0.72rem;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.03em;
     line-height: 1.5;
     text-align: center;
-    text-transform: uppercase;
+    text-transform: none;
   }
 }
 
-.system-orbit {
+.aif-diagram {
   position: relative;
-  width: 16.5rem;
-  max-width: 60vw;
-  aspect-ratio: 1;
-  border: 1px solid var(--portfolio-orbit-ring);
-  border-radius: 50%;
-  box-shadow:
-    inset 0 0 0 1.05rem var(--portfolio-orbit-inset),
-    inset 0 0 3.2rem var(--portfolio-glow-a),
-    0 0 0 1px var(--portfolio-orbit-outline);
-
-  &::before,
-  &::after {
-    position: absolute;
-    inset: 13%;
-    border: 1px dashed var(--portfolio-orbit-dash);
-    border-radius: 50%;
-    content: "";
-  }
-
-  &::after {
-    inset: 29%;
-    border-style: solid;
-    border-color: var(--portfolio-orbit-inner);
-  }
+  z-index: 1;
+  width: 100%;
+  max-width: 24rem;
+  height: auto;
+  overflow: visible;
 }
 
-.system-core {
-  position: absolute;
-  inset: 35%;
-  display: grid;
-  border-radius: 50%;
-  background: var(--portfolio-contrast-bg);
-  border: 1px solid var(--portfolio-line);
-  box-shadow: var(--portfolio-shadow);
-  color: var(--portfolio-on-contrast);
-  place-content: center;
-  text-align: center;
-
-  span {
-    color: var(--portfolio-on-contrast);
-    font-size: 0.66rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  strong {
-    color: var(--portfolio-warm);
-    font-size: 1.1rem;
-    line-height: 1;
-  }
+.aif-blanket {
+  fill: var(--portfolio-muted-fill);
+  stroke: var(--portfolio-orbit-dash);
+  stroke-width: 1;
+  stroke-dasharray: 3.5 4.5;
 }
 
-.orbit-node {
-  position: absolute;
-  z-index: 2;
-  display: inline-flex;
-  min-width: 5.1rem;
-  min-height: 1.9rem;
-  padding: 0.36rem 0.65rem;
-  border: 1px solid var(--portfolio-line);
-  border-radius: 999px;
-  align-items: center;
-  justify-content: center;
-  background: var(--portfolio-surface);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
-  color: var(--portfolio-ink);
+.aif-blanket-label {
+  fill: var(--portfolio-ink-soft);
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.66rem;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  opacity: 0.85;
+}
+
+.aif-arc {
+  fill: none;
+  stroke-width: 1.45;
+  stroke-linecap: round;
+  opacity: 0.88;
+}
+
+.aif-arc-cool {
+  stroke: var(--portfolio-accent);
+}
+
+.aif-arc-warm {
+  stroke: var(--portfolio-warm);
+}
+
+.aif-node rect {
+  fill: var(--portfolio-surface);
+  stroke: var(--portfolio-line);
+  stroke-width: 1;
+}
+
+.aif-node-primary rect {
+  stroke: var(--portfolio-orbit-ring);
+}
+
+.aif-kicker {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 9px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  animation: orbit-breathe 5s ease-in-out infinite;
+  letter-spacing: 0.09em;
 }
 
-.node-perceive {
-  top: -0.95rem;
-  left: 50%;
-  transform: translateX(-50%);
+.aif-kicker-cool {
+  fill: var(--portfolio-accent);
 }
 
-.node-model {
-  top: 50%;
-  right: -1rem;
-  transform: translateY(-50%);
-  animation-delay: -1.25s;
+.aif-kicker-warm {
+  fill: var(--portfolio-warm);
 }
 
-.node-act {
-  bottom: -0.95rem;
-  left: 50%;
-  transform: translateX(-50%);
-  animation-delay: -2.5s;
+.aif-title {
+  fill: var(--portfolio-ink);
+  font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  font-size: 13.5px;
+  font-weight: 600;
 }
 
-.node-recover {
-  top: 50%;
-  left: -1.25rem;
-  transform: translateY(-50%);
-  animation-delay: -3.75s;
+.aif-sub-strong {
+  fill: var(--portfolio-ink);
+  font-size: 10.5px;
+  font-weight: 600;
 }
 
-@keyframes orbit-breathe {
-  0%,
-  100% {
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-  }
-  50% {
-    box-shadow: 0 10px 28px var(--portfolio-glow-a);
-  }
+.aif-sub {
+  fill: var(--portfolio-ink-soft);
+  font-size: 9.5px;
+}
+
+.aif-formula {
+  fill: var(--portfolio-ink);
+  font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  font-style: italic;
+  font-size: 12.5px;
+  font-weight: 600;
 }
 
 .north-star-line {
@@ -1020,23 +1022,9 @@ body.dark-mode .nav-btn-bar {
       text-align: center;
     }
   }
-
-  .orbit-node {
-    min-width: 4.5rem;
-    font-size: 0.6rem;
-  }
-
-  .node-model {
-    right: -1rem;
-  }
-
-  .node-recover {
-    left: -1.15rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .orbit-node,
   .button,
   .work-card,
   .sidebar-about img {
